@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer.jsx";
 import { JavadocPage } from "./pages/JavadocPage.jsx";
@@ -9,6 +9,8 @@ import { DocsPage } from "./pages/DocsPage.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { ModulesPage } from "./pages/ModulesPage.jsx";
 import { ShowcasePage } from "./pages/ShowcasePage.jsx";
+
+const DevBlogPage = lazy(() => import("./pages/DevBlogPage.jsx").then(m => ({ default: m.DevBlogPage })));
 
 export function App() {
   const location = useLocation();
@@ -82,6 +84,7 @@ export function App() {
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/modules" element={<ModulesPage lang="zh" />} />
           <Route path="/showcase" element={<ShowcasePage lang="zh" />} />
+          <Route path="/dev-blog/*" element={<Suspense fallback={null}><DevBlogPage lang="zh" /></Suspense>} />
           <Route path="/docs" element={<Navigate to="/docs/README" replace />} />
           <Route path="/docs/reference/README" element={<JavadocPage lang="zh" />} />
           <Route path="/docs/*" element={<DocsPage lang="zh" resolvedDark={colorScheme.resolvedDark} />} />
@@ -90,6 +93,7 @@ export function App() {
           <Route path="/en/index.html" element={<Navigate to="/en" replace />} />
           <Route path="/en/modules" element={<ModulesPage lang="en" />} />
           <Route path="/en/showcase" element={<ShowcasePage lang="en" />} />
+          <Route path="/en/dev-blog/*" element={<Suspense fallback={null}><DevBlogPage lang="en" /></Suspense>} />
           <Route path="/en/docs" element={<Navigate to="/en/docs/README" replace />} />
           <Route path="/en/docs/reference/README" element={<JavadocPage lang="en" />} />
           <Route path="/en/docs/*" element={<DocsPage lang="en" resolvedDark={colorScheme.resolvedDark} />} />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SITE_META } from "../data/site-content.mjs";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -26,6 +26,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   const guidesPath = guidesBase + "/README";
   const modulesPath = isZh ? "/modules" : "/en/modules";
   const showcasePath = isZh ? "/showcase" : "/en/showcase";
+  const blogPath = isZh ? "/dev-blog" : "/en/dev-blog";
   const starterPath = `${homePath}#starter`;
 
   // Exact counterpart URL across languages
@@ -43,6 +44,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     const path = location.pathname.replace(/\/$/, "");
     if (path === modulesPath) return "modules";
     if (path === showcasePath) return "showcase";
+    if (path === blogPath || path.startsWith(blogPath + "/")) return "blog";
     if (path === docsBase + "/reference/README") return "javadoc";
     if (path.startsWith(guidesBase + "/")) return "guides";
     if (path.startsWith(docsBase + "/")) return "docs";
@@ -55,6 +57,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     ? [
         { key: "home", label: "概览", to: homePath },
         { key: "showcase", label: "能力展示", to: showcasePath },
+        { key: "blog", label: "开发日志", to: blogPath },
         { key: "docs", label: "文档", to: docsPath },
         { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "指南", to: guidesPath },
@@ -64,6 +67,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     : [
         { key: "home", label: "Overview", to: homePath },
         { key: "showcase", label: "Showcase", to: showcasePath },
+        { key: "blog", label: "Dev blog", to: blogPath },
         { key: "docs", label: "Docs", to: docsPath },
         { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "Guides", to: guidesPath },
@@ -216,13 +220,13 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
           <ul ref={menuRef} id="site-menu" className="site-menu">
             {navItems.map((item) => (
               <li key={item.key}>
-                <a
-                  href={item.to}
+                <Link
+                  to={item.to}
                   aria-current={item.key === activeKey ? currentType : undefined}
                   onClick={(e) => handleLinkClick(e, item.to)}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
@@ -249,14 +253,14 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
             <kbd>{shortcut}</kbd>
           </button>
 
-          <a
+          <Link
             className="lang-link"
-            href={counterpartPath}
+            to={counterpartPath}
             hrefLang={isZh ? "en" : "zh-CN"}
             onClick={(e) => handleLinkClick(e, counterpartPath)}
           >
             {isZh ? "EN" : "中文"}
-          </a>
+          </Link>
 
           <button
             ref={themeBtnRef}
