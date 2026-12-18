@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Modern animated React introduction website and bilingual documentation hub for Lattice.",
   "scripts": {
+    "test:dev-blog": "node --test scripts/check-dev-blog.mjs",
     "sync-javadoc": "node scripts/sync-javadoc.mjs",
     "sync-docs": "node scripts/sync-docs.mjs",
     "dev": "vite",

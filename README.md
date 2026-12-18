@@ -5,6 +5,7 @@ The [Lattice website](https://lib.kycraft.cn/) uses React 19 and Vite. The Chine
 ## Features
 
 - **Developer overview**: The Lattice wordmark sits alongside a muted rendering reel with chapter selection, pause and replay. Reduced-motion mode displays a static wordmark and poster. The page includes a code switcher (`Registry DSL`, `WorldLights`, `Shader DSL`, `Data-Driven v2`), 6 capability pillars, an interactive architecture inspector, a Gradle/Java configurator, a module explorer, benchmarks, and the `KuaYue` consumer spotlight.
+- **Development blog** at `/dev-blog` and `/en/dev-blog`. The site starts with an empty blog; no sample posts are shipped.
 - **Rendering showcase** at `/showcase` and `/en/showcase`. Watch Nebula Warp Flight, Dustlight, and Gravity Reversal. Each demo links to its related guide.
 - **Documentation in Chinese and English**
   - Compiled from Lattice's bilingual Markdown into checked-in page data and search indexes. Code examples and documentation use Cascadia Code and share the same syntax colors.
@@ -31,6 +32,12 @@ npm run sync-docs -- /path/to/KasugaLibNext/doc /path/to/KasugaLib-Documentation
 ```
 
 Commit the updated `public/docs-data/`, `public/search-index.*.json`, and `src/generated/nav-data.json` with each snapshot refresh.
+
+## Writing a dev blog entry
+
+1. Register a unique, lowercase, hyphenated `slug` in `src/data/dev-blog.mjs`, with a `published` date (YYYY-MM-DD) and a `title` and `summary` for each of `zh` and `en`. A matching core pull request number (`pr`) is optional.
+2. Add the corresponding `<slug>.zh.blog.md` and `<slug>.en.blog.md` to `src/content/dev-blog/`. Start with the opening paragraph; use H2 or lower for headings because the page supplies the title. Raw HTML is disabled.
+3. Run `npm run build` and `npm run test:dev-blog`. The build checks the translations, compiles Markdown, and emits separately addressable index and article shells for each language. No CMS or live content fetch is needed.
 
 ## Javadoc
 
