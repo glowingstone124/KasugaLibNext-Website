@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BLOG_COPY, blogPath } from "../data/dev-blog.mjs";
 import { SITE_META } from "../data/site-content.mjs";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -56,7 +57,7 @@ export function Footer({ lang }) {
           <div className="footer-col">
             <h2>{isZh ? "核心生态" : "Ecosystem"}</h2>
             <ul>
-              <li><Link to={isZh ? "/dev-blog" : "/en/dev-blog"}>{isZh ? "开发日志" : "Dev blog"}</Link></li>
+              <li><Link to={blogPath(lang)}>{BLOG_COPY[lang].title}</Link></li>
               <li><Link to={isZh ? "/showcase" : "/en/showcase"}>{isZh ? "能力展示" : "Showcase"}</Link></li>
               <li>
                 <a href={modulesPath} onClick={(e) => onNav(e, modulesPath)}>

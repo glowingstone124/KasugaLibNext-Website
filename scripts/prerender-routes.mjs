@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BLOG_COPY, BLOG_POSTS, blogPath } from "../src/data/dev-blog.mjs";
-import { compilePost } from "./dev-blog.mjs";
+import { compilePost, postSource, validateDevBlog } from "./dev-blog.mjs";
 import { SHOWCASE } from "../src/data/showcase.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -14,8 +14,7 @@ const distDir = path.resolve(websiteRoot, process.argv[2] || "dist");
 const navData = JSON.parse(fs.readFileSync(path.join(websiteRoot, "src/generated/nav-data.json"), "utf-8"));
 const baseHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
 
-// Vite expands %BASE_URL% in the entry template. Keep static article links valid
-// on subpaths and on hosts that serve directory indexes without a trailing slash.
+// Vite fills %BASE_URL% at build time, including for non-root deployments.
 const mount = baseHtml.match(/<div id="root" data-base="([^"]*)">/)[1].replace(/\/$/, "");
 function publishedPath(lang, slug) { return mount + blogPath(lang, slug) + "/"; }
 
@@ -66,22 +65,25 @@ writeRouteShell("/en/docs", {
   title: "Lattice Documentation"
 });
 
-// A direct article URL is readable (and indexable) even before React starts.
+// Blog indexes remain readable before React starts. Article URLs are emitted
+// only when the registry contains published posts.
+validateDevBlog();
 for (const lang of ["zh", "en"]) {
   const copy = BLOG_COPY[lang];
   const locale = lang === "zh" ? "zh-CN" : "en";
   const entries = BLOG_POSTS.map(post => `<li><a href="${escapeAttr(publishedPath(lang, post.slug))}">${escapeAttr(post[lang].title)}</a></li>`).join("");
+  const index = entries ? `<ul>${entries}</ul>` : `<h2>${escapeAttr(copy.emptyTitle)}</h2><p>${escapeAttr(copy.emptyDescription)}</p>`;
   writeRouteShell(blogPath(lang), {
-    lang: locale, title: copy.title + " — Lattice", description: copy.intro,
-    staticBody: `<h1>${escapeAttr(copy.title)}</h1><p>${escapeAttr(copy.intro)}</p><ul>${entries}</ul>`
+    lang: locale, title: copy.title + " — Lattice", description: copy.description,
+    staticBody: `<h1>${escapeAttr(copy.title)}</h1><p>${escapeAttr(copy.description)}</p>${index}`
   });
   for (const post of BLOG_POSTS) {
     const { title, summary } = post[lang];
-    const source = fs.readFileSync(path.join(websiteRoot, "src/content/dev-blog", `${post.slug}.${lang}.blog.md`), "utf8");
-    const sourceUrl = `https://github.com/KasugaLibGroup/KasugaLibNext/pull/${post.pr}`;
+    const back = `<a href="${escapeAttr(publishedPath(lang))}">${escapeAttr(copy.back)}</a>`;
+    const origin = post.pr == null ? "" : `<p><a href="https://github.com/KasugaLibGroup/KasugaLibNext/pull/${post.pr}">${escapeAttr(copy.source)} #${post.pr}</a></p>`;
     writeRouteShell(blogPath(lang, post.slug), {
       lang: locale, title: title + " — Lattice", description: summary,
-      staticBody: `<a href="${escapeAttr(publishedPath(lang))}">${escapeAttr(copy.back)}</a><h1>${escapeAttr(title)}</h1><p>${escapeAttr(summary)}</p>${compilePost(source)}<p><a href="${sourceUrl}">${escapeAttr(copy.source)} #${post.pr}</a></p>`
+      staticBody: `${back}<article><time datetime="${post.published}">${post.published}</time><h1>${escapeAttr(title)}</h1><p>${escapeAttr(summary)}</p>${compilePost(postSource(lang, post.slug))}${origin}</article>`
     });
   }
 }

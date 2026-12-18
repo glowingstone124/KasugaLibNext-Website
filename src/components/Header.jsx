@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { BLOG_COPY, blogPath } from "../data/dev-blog.mjs";
 import { SITE_META } from "../data/site-content.mjs";
 import { useViewNavigate } from "../hooks/useViewNavigate.js";
 
@@ -26,7 +27,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
   const guidesPath = guidesBase + "/README";
   const modulesPath = isZh ? "/modules" : "/en/modules";
   const showcasePath = isZh ? "/showcase" : "/en/showcase";
-  const blogPath = isZh ? "/dev-blog" : "/en/dev-blog";
+  const blogIndex = blogPath(lang);
   const starterPath = `${homePath}#starter`;
 
   // Exact counterpart URL across languages
@@ -44,7 +45,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     const path = location.pathname.replace(/\/$/, "");
     if (path === modulesPath) return "modules";
     if (path === showcasePath) return "showcase";
-    if (path === blogPath || path.startsWith(blogPath + "/")) return "blog";
+    if (path === blogIndex || path.startsWith(blogIndex + "/")) return "blog";
     if (path === docsBase + "/reference/README") return "javadoc";
     if (path.startsWith(guidesBase + "/")) return "guides";
     if (path.startsWith(docsBase + "/")) return "docs";
@@ -57,7 +58,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     ? [
         { key: "home", label: "概览", to: homePath },
         { key: "showcase", label: "能力展示", to: showcasePath },
-        { key: "blog", label: "开发日志", to: blogPath },
+        { key: "blog", label: BLOG_COPY[lang].title, to: blogIndex },
         { key: "docs", label: "文档", to: docsPath },
         { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "指南", to: guidesPath },
@@ -67,7 +68,7 @@ export function Header({ lang, colorScheme, onOpenSearch }) {
     : [
         { key: "home", label: "Overview", to: homePath },
         { key: "showcase", label: "Showcase", to: showcasePath },
-        { key: "blog", label: "Dev blog", to: blogPath },
+        { key: "blog", label: BLOG_COPY[lang].title, to: blogIndex },
         { key: "docs", label: "Docs", to: docsPath },
         { key: "javadoc", label: "Javadoc", to: docsBase + "/reference/README" },
         { key: "guides", label: "Guides", to: guidesPath },

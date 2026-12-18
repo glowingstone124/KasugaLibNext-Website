@@ -84,6 +84,7 @@ export function App() {
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/modules" element={<ModulesPage lang="zh" />} />
           <Route path="/showcase" element={<ShowcasePage lang="zh" />} />
+          <Route path="/dev-blog/index.html" element={<Navigate to="/dev-blog" replace />} />
           <Route path="/dev-blog/*" element={<Suspense fallback={null}><DevBlogPage lang="zh" /></Suspense>} />
           <Route path="/docs" element={<Navigate to="/docs/README" replace />} />
           <Route path="/docs/reference/README" element={<JavadocPage lang="zh" />} />
@@ -93,6 +94,7 @@ export function App() {
           <Route path="/en/index.html" element={<Navigate to="/en" replace />} />
           <Route path="/en/modules" element={<ModulesPage lang="en" />} />
           <Route path="/en/showcase" element={<ShowcasePage lang="en" />} />
+          <Route path="/en/dev-blog/index.html" element={<Navigate to="/en/dev-blog" replace />} />
           <Route path="/en/dev-blog/*" element={<Suspense fallback={null}><DevBlogPage lang="en" /></Suspense>} />
           <Route path="/en/docs" element={<Navigate to="/en/docs/README" replace />} />
           <Route path="/en/docs/reference/README" element={<JavadocPage lang="en" />} />

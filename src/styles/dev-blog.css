@@ -1,74 +1,28 @@
 @layer pages {
   .blog-page { padding-block: clamp(36px, 5vw, 72px) clamp(64px, 7vw, 96px); }
-  .blog-lead {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(24px, 4vw, 56px);
-    align-items: center;
-    padding: clamp(22px, 3.4vw, 42px);
+  .blog-empty {
+    max-inline-size: var(--page-max);
+    padding: clamp(24px, 3.8vw, 42px);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-panel);
     background: var(--bg-elevated);
   }
-  @media (min-width: 740px) {
-    .blog-lead:has(.blog-figure) { grid-template-columns: 1.2fr minmax(0, 1fr); }
-  }
-  .blog-kicker {
-    margin-block-end: 18px;
-    color: var(--link-text);
-    font-size: var(--text-label);
-    font-weight: 700;
-  }
-  .blog-meta {
-    display: flex;
-    flex-wrap: wrap;
+  .blog-empty h2, .blog-post-list h2 { margin-block-end: 8px; font-size: var(--text-subheading); }
+  .blog-empty p, .blog-post-list p, .blog-article-head p { color: var(--text-secondary); }
+  .blog-post-list { list-style: none; max-inline-size: var(--page-max); }
+  .blog-post-list li {
+    display: grid;
     align-items: baseline;
-    gap: .65em;
-    color: var(--text-muted);
-    font: var(--text-label)/1.6 var(--font-mono);
+    gap: 8px 24px;
+    padding-block: 20px;
+    border-block-start: 1px solid var(--border-subtle);
   }
-  .blog-lead h2 { margin-block: 10px 14px; font-size: clamp(26px, 3.4vw, 42px); }
-  .blog-archive h3 a { text-decoration: none; }
-  .blog-archive h3 a:hover { text-decoration: underline; text-underline-offset: .16em; }
-  .blog-summary { color: var(--text-secondary); line-height: 1.7; }
-  .blog-text-link, .blog-related a {
-    color: var(--link-text); font-weight: 600; text-underline-offset: 3px;
-  }
-  .blog-lead-copy > .blog-text-link { display: inline-block; margin-block-start: 20px; }
-  .blog-figure {
-    padding: clamp(16px, 2.3vw, 26px);
-    overflow: hidden;
-    background: var(--bg-ink) url("../assets/lattice-grid.svg") center;
-    color: var(--text-on-ink);
-    border: 1px solid var(--border-on-ink);
-    border-radius: var(--radius-card);
-  }
-  .blog-figure svg { inline-size: 100%; block-size: auto; max-block-size: 170px; }
-  .blog-figure figcaption { margin-block-start: 12px; color: var(--text-on-ink-muted); font: var(--text-label)/1.6 var(--font-mono); }
-  .blog-archive { margin-block-start: clamp(40px, 6vw, 76px); }
-  .blog-archive > h2 { margin-block-end: 20px; font-size: var(--text-subheading); }
-  .blog-archive ul { list-style: none; }
-  .blog-archive li {
-    display: grid; align-items: baseline; gap: 10px 32px;
-    border-block-start: 1px solid var(--border-subtle); padding-block: 22px;
-  }
-  @media (min-width: 700px) { .blog-archive li { grid-template-columns: 13rem 1fr; } }
-  .blog-archive h3 { margin-block-end: 6px; }
+  @media (min-width: 700px) { .blog-post-list li { grid-template-columns: 8rem minmax(0, 1fr); } }
+  .blog-date { color: var(--text-muted); font: var(--text-label)/1.6 var(--font-mono); }
+  .blog-link, .blog-post-list a { color: var(--link-text); text-underline-offset: 3px; }
   .blog-article { max-inline-size: var(--page-max); }
-  .blog-back { display: inline-block; margin-block-end: 32px; }
-  .blog-article-head { margin-block-end: 28px; }
+  .blog-back { display: inline-block; margin-block-end: 28px; }
   .blog-article-head h1 { margin-block: 12px 16px; }
-  .blog-article-head .blog-summary { font-size: var(--text-body-lg); }
-  .blog-article .blog-figure { margin-block-end: 30px; }
-  .blog-article .blog-figure svg { max-block-size: 156px; }
-  .blog-related {
-    display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block-start: 22px;
-    margin-block-start: 36px; border-block-start: 1px solid var(--border-subtle);
-  }
-  .blog-pr { font-family: var(--font-mono); }
-  @media (forced-colors: active) {
-    .blog-figure { background: Canvas; border-color: CanvasText; color: CanvasText; }
-    .blog-figure figcaption { color: CanvasText; }
-    .blog-figure svg g[stroke="#96b9ff"] { stroke: Highlight; }
-  }
+  .blog-article-head p { font-size: var(--text-body-lg); }
+  .blog-article-footer { border-block-start: 1px solid var(--border-subtle); margin-block-start: 36px; padding-block-start: 20px; }
 }
